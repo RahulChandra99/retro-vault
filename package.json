@@ -1,0 +1,22 @@
+{
+  "name": "retro-vault",
+  "version": "0.1.0",
+  "description": "Track a retro game and Pokemon card collection: barcode scan, CeX prices, buy/sell ledger, synced across phone and PC.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "netlify": "netlify dev"
+  },
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "chart.js": "^4.6.3"
+  },
+  "private": true
+}

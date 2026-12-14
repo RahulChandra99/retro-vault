@@ -1,0 +1,19 @@
+{
+  "category": "apps",
+  "items": [
+    {
+      "title": "Retro Vault",
+      "summary": "Retro game and Pokemon card collection tracker with a barcode scanner, CeX trade-in comparison and phone-to-PC sync.",
+      "highlights": [
+        "Scans game barcodes with the phone camera and shows whether CeX cash, CeX voucher or eBay pays most after fees",
+        "Live Cardmarket and TCGplayer card prices through TCGdex, converted at ECB rates",
+        "Account-free sync through Netlify Blobs with record-level merging so two devices never overwrite each other"
+      ],
+      "tags": ["JavaScript", "Vite", "PWA", "Netlify Functions", "ZXing", "Chart.js"],
+      "image": "docs/screenshot.jpg",
+      "video": "",
+      "live": "",
+      "status": "hidden"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14121c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Retro Vault" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Retro Vault</title>
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="nav" id="nav">
+        <div class="brand">Retro<span>Vault</span></div>
+        <a href="#/" data-route="home"><i>⌂</i><b>Home</b></a>
+        <a href="#/collection" data-route="collection"><i>▤</i><b>Collection</b></a>
+        <a href="#/scan" data-route="scan" class="scan-tab"><i>⌁</i><b>Scan</b></a>
+        <a href="#/consoles" data-route="consoles"><i>▲</i><b>Consoles</b></a>
+        <a href="#/cards" data-route="cards"><i>◆</i><b>Cards</b></a>
+        <a href="#/learn" data-route="learn" class="desk-only"><i>?</i><b>Learn</b></a>
+        <a href="#/settings" data-route="settings" class="desk-only"><i>⚙</i><b>Settings</b></a>
+        <div class="sync-pill" id="sync-pill"></div>
+      </nav>
+      <main id="view"></main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

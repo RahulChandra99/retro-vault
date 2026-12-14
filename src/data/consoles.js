@@ -1,0 +1,37 @@
+// Tier is a rough guide to what a working loose console costs, not a price.
+// 1 cheap entry, 2 mid, 3 pricey, 4 collector money. Log real prices in the app.
+export const TIERS = { 1: "Cheap", 2: "Mid", 3: "Pricey", 4: "Collector" };
+
+export const CONSOLES = [
+  { id: "atari-2600", name: "Atari 2600", maker: "Atari", year: 1977, kind: "home", tier: 1, check: "RF output only, so you need a TV with an aerial input or an adapter. Joysticks wear out, test every direction." },
+  { id: "nes", name: "NES", maker: "Nintendo", year: 1985, kind: "home", tier: 2, check: "The 72-pin connector wears and causes the blinking screen. PAL carts come in PAL-A and PAL-B regions, check yours match." },
+  { id: "master-system", name: "Master System", maker: "Sega", year: 1986, kind: "home", tier: 1, check: "Master System II drops the card slot and has Alex Kidd built in. Very common in the UK, so it stays cheap." },
+  { id: "pc-engine", name: "PC Engine / TurboGrafx-16", maker: "NEC", year: 1987, kind: "home", tier: 3, check: "Japanese PC Engine HuCards don't work in a US TurboGrafx without an adapter. Never officially sold in most of Europe." },
+  { id: "mega-drive", name: "Mega Drive / Genesis", maker: "Sega", year: 1988, kind: "home", tier: 2, check: "Model 1 has the better sound. Japanese and US carts have a different shape to PAL ones." },
+  { id: "game-boy", name: "Game Boy (original)", maker: "Nintendo", year: 1989, kind: "handheld", tier: 2, check: "Look for missing vertical or horizontal lines on the screen, a common ribbon fault. Check the battery cover is there." },
+  { id: "lynx", name: "Atari Lynx", maker: "Atari", year: 1989, kind: "handheld", tier: 2, check: "Model II is smaller and more reliable. Screens and capacitors are the usual failure points." },
+  { id: "snes", name: "SNES / Super Famicom", maker: "Nintendo", year: 1990, kind: "home", tier: 2, check: "Grey plastic yellows badly. PAL SNES has tabs that stop US carts fitting. PAL games often run slower at 50Hz." },
+  { id: "neo-geo-aes", name: "Neo Geo AES", maker: "SNK", year: 1990, kind: "home", tier: 4, check: "The console is the cheap part. Original AES carts run into hundreds each. Check for repro and MVS-converted carts." },
+  { id: "game-gear", name: "Game Gear", maker: "Sega", year: 1990, kind: "handheld", tier: 2, check: "Almost all need new capacitors by now. Dim screen or no sound means a recap. Price that in." },
+  { id: "mega-cd", name: "Mega-CD / Sega CD", maker: "Sega", year: 1991, kind: "addon", tier: 3, check: "Drive belts and lasers fail. Model 2 pairs with Model 2 Mega Drive. Test that discs actually load." },
+  { id: "32x", name: "32X", maker: "Sega", year: 1994, kind: "addon", tier: 2, check: "Needs the right connector cables for your Mega Drive model. Small library, mostly a curiosity." },
+  { id: "saturn", name: "Sega Saturn", maker: "Sega", year: 1994, kind: "home", tier: 3, check: "Clock battery (CR2032) is usually dead, cheap to replace. Test the disc drive. Japanese Saturn library is huge and cheaper." },
+  { id: "ps1", name: "PlayStation", maker: "Sony", year: 1994, kind: "home", tier: 1, check: "Laser wear causes skipping. The small PS one model is region locked like the rest. PAL discs have black undersides." },
+  { id: "virtual-boy", name: "Virtual Boy", maker: "Nintendo", year: 1995, kind: "handheld", tier: 4, check: "Never released in Europe. The display ribbon cables fail, causing missing lines. Only buy one shown working." },
+  { id: "n64", name: "Nintendo 64", maker: "Nintendo", year: 1996, kind: "home", tier: 2, check: "Needs a jumper pak or Expansion Pak in the top slot or it won't boot. Analogue sticks get loose, test controllers." },
+  { id: "gbc", name: "Game Boy Color", maker: "Nintendo", year: 1998, kind: "handheld", tier: 2, check: "Plays original Game Boy games too. Screen scratches and battery terminal corrosion are the common faults." },
+  { id: "dreamcast", name: "Dreamcast", maker: "Sega", year: 1998, kind: "home", tier: 2, check: "Noisy GD-ROM drive is normal, failing to read isn't. Clock battery dies. PAL games often offer 60Hz." },
+  { id: "ngpc", name: "Neo Geo Pocket Color", maker: "SNK", year: 1999, kind: "handheld", tier: 3, check: "Short lifespan and small library, so prices are high for what it is. Check the clicky stick." },
+  { id: "ps2", name: "PlayStation 2", maker: "Sony", year: 2000, kind: "home", tier: 1, check: "Fat models have the HDD bay and read some PS1 discs better. Disc read errors are the main fault." },
+  { id: "gba", name: "Game Boy Advance", maker: "Nintendo", year: 2001, kind: "handheld", tier: 2, check: "The original screen has no light. Many sold now have aftermarket IPS screens, which change the value." },
+  { id: "gamecube", name: "GameCube", maker: "Nintendo", year: 2001, kind: "home", tier: 2, check: "Early DOL-001 units have the digital port for component cables, which are pricey. Game Boy Player add-on fits underneath." },
+  { id: "xbox", name: "Xbox (original)", maker: "Microsoft", year: 2001, kind: "home", tier: 1, check: "The clock capacitor leaks acid onto the board. Ask if it's been removed, or remove it yourself." },
+  { id: "gba-sp", name: "Game Boy Advance SP", maker: "Nintendo", year: 2003, kind: "handheld", tier: 2, check: "AGS-101 has the much brighter backlit screen and costs more. Check the model number on the back." },
+  { id: "ds", name: "Nintendo DS / DS Lite", maker: "Nintendo", year: 2004, kind: "handheld", tier: 1, check: "DS Lite hinges crack. The original DS also plays GBA games, so does the Lite." },
+  { id: "psp", name: "PSP", maker: "Sony", year: 2004, kind: "handheld", tier: 2, check: "Old batteries swell, check the back panel isn't bulging. PSP-3000 has the best screen." },
+  { id: "wii", name: "Wii", maker: "Nintendo", year: 2006, kind: "home", tier: 1, check: "Early models play GameCube discs and have the controller ports. Later ones don't." },
+  { id: "xbox-360", name: "Xbox 360", maker: "Microsoft", year: 2005, kind: "home", tier: 1, check: "Early fat models suffer the red ring of death. Slim and E models are safer." },
+  { id: "ps3", name: "PlayStation 3", maker: "Sony", year: 2006, kind: "home", tier: 2, check: "Launch fat models play PS2 games and cost more. Yellow light of death hits older fats." },
+  { id: "3ds", name: "Nintendo 3DS / 2DS", maker: "Nintendo", year: 2011, kind: "handheld", tier: 2, check: "Prices climbed after the eShop shut in 2023. New 3DS XL is the one most people want." },
+  { id: "vita", name: "PS Vita", maker: "Sony", year: 2011, kind: "handheld", tier: 3, check: "The 1000 model has the OLED screen. Proprietary memory cards add to the cost." },
+];
