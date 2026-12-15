@@ -1,20 +1,20 @@
 import { items } from "../store.js";
-import { money, marketValue, cost, profit } from "../calc.js";
+import { money, marketValue, cashValue, cost, profit } from "../calc.js";
 import { esc } from "../util.js";
 
-export const KINDS = { game: "Game", console: "Console", accessory: "Accessory", card: "Pokemon card", sealed: "Sealed product" };
+export const KINDS = { game: "Game", console: "Console", accessory: "Accessory", card: "Pokemon card", sealed: "Sealed product", disc: "Blu-ray / DVD" };
 export const STATUSES = { owned: "Owned", "for-sale": "For sale", sold: "Sold", wishlist: "Wishlist" };
-const ICON = { game: "▣", console: "▲", accessory: "◎", card: "◆", sealed: "▦" };
+const ICON = { game: "▣", console: "▲", accessory: "◎", card: "◆", sealed: "▦", disc: "◉" };
 
 export function itemRow(i) {
   const v = i.status === "sold" ? null : marketValue(i);
   const p = profit(i);
   const thumb = i.image ? `<img class="thumb" src="${esc(i.image)}" alt="" loading="lazy">` : `<div class="thumb">${ICON[i.kind] || "▣"}</div>`;
-  const sub = [i.kind === "card" ? i.set : i.platform, i.condition, i.qty > 1 ? `x${i.qty}` : ""].filter(Boolean).map(esc).join(" · ");
+  const sub = [i.kind === "card" ? i.set : i.platform, i.edition, i.condition, i.qty > 1 ? `x${i.qty}` : ""].filter(Boolean).map(esc).join(" · ");
   const right =
     i.status === "sold"
       ? `<div>${money(i.sellPrice, i.sellCur)}</div><div class="small ${p >= 0 ? "pos" : "neg"}">${p == null ? "" : (p >= 0 ? "+" : "") + money(p)}</div>`
-      : `<div>${money(v)}</div><div class="small ${p == null ? "muted" : p >= 0 ? "pos" : "neg"}">${p == null ? (cost(i) != null ? "paid " + money(cost(i)) : "") : (p >= 0 ? "+" : "") + money(p)}</div>`;
+      : `<div>${v == null && cashValue(i) != null ? `<span class="small muted">CeX cash</span> ${money(cashValue(i))}` : money(v)}</div><div class="small ${p == null ? "muted" : p >= 0 ? "pos" : "neg"}">${p == null ? (cost(i) != null ? "paid " + money(cost(i)) : "") : (p >= 0 ? "+" : "") + money(p)}</div>`;
   return `<a class="li" href="#/item/${encodeURIComponent(i.id)}">${thumb}
     <div class="main"><div class="t">${esc(i.title || "Untitled")}</div><div class="sub">${sub} ${i.status !== "owned" ? `<span class="badge ${i.status}">${STATUSES[i.status]}</span>` : ""}</div></div>
     <div class="num">${right}</div></a>`;
@@ -42,7 +42,7 @@ export default function collection(el, { query }) {
       <select id="sort" style="width:auto;padding:6px 10px;font-size:13px">${Object.entries(SORTS).map(([k, [l]]) => `<option value="${k}">${l}</option>`).join("")}</select></div>
     <div class="card" style="padding:4px 12px"><div class="list" id="list"></div></div>`;
 
-  const kinds = { all: "All", ...Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, v.replace("Pokemon card", "Cards").replace("Sealed product", "Sealed") + (k === "card" || k === "sealed" ? "" : "s")])) };
+  const kinds = { all: "All", game: "Games", console: "Consoles", accessory: "Accessories", card: "Cards", sealed: "Sealed", disc: "Discs" };
   const statuses = { active: "In collection", ...STATUSES, all: "Everything" };
 
   function paint() {

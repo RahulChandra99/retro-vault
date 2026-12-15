@@ -177,3 +177,4 @@ details.console .body { padding: 0 4px 14px; }
 .ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
 .ptable td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
 .ptable td.r { text-align: right; font-variant-numeric: tabular-nums; }
+.option .net { white-space: nowrap; padding-left: 10px; font-variant-numeric: tabular-nums; }

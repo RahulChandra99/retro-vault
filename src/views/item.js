@@ -16,7 +16,9 @@ const CONDITIONS = {
   accessory: ["Loose", "Boxed", "Sealed"],
   card: ["Near Mint", "Lightly Played", "Moderately Played", "Heavily Played", "Damaged", "Graded"],
   sealed: ["Sealed", "Opened"],
+  disc: ["Complete", "Missing slipcover or extras", "Disc only", "Sealed"],
 };
+export const DISC_FORMATS = ["Blu-ray", "4K UHD", "3D Blu-ray", "DVD"];
 const SOURCE_CUR = { cardmarket: "EUR", tcgplayer: "USD", pricecharting: "USD" };
 
 const opt = (vals, sel) => vals.map((v) => { const [k, l] = Array.isArray(v) ? v : [v, v]; return `<option value="${esc(k)}" ${k === sel ? "selected" : ""}>${esc(l)}</option>`; }).join("");
@@ -49,13 +51,18 @@ export default function item(el, { args }) {
         <div class="tile"><div class="k">${sold ? "Profit" : "Gain"}</div><div class="v ${p == null ? "" : p >= 0 ? "pos" : "neg"}">${p == null ? "–" : money(p)}</div></div>
       </div>` : ""}
       ${it.image ? `<img src="${esc(it.image)}" alt="" style="max-height:220px;max-width:100%;border-radius:10px;margin-bottom:12px;display:block">` : ""}
-      ${query ? `<div class="card" style="padding:10px 14px"><div class="small muted">Check prices</div>${linkButtons(links(settings().region, query, { barcode: it.barcode, card: isCard }))}</div>` : ""}
+      ${query ? `<div class="card" style="padding:10px 14px"><div class="small muted">Check prices</div>${linkButtons(links(settings().region, query, { barcode: it.barcode, card: isCard, disc: k === "disc" }))}</div>` : ""}
       <form id="f" autocomplete="off">
         <fieldset><legend>What is it</legend><div class="form">
           <label>Type<select name="kind">${opt(Object.entries(KINDS), k)}</select></label>
           <label>Status<select name="status">${opt(Object.entries(STATUSES), it.status)}</select></label>
-          <label class="full">Title<input name="title" required value="${esc(it.title)}" placeholder="${isCard ? "Charizard ex" : "Pokemon Yellow"}"></label>
-          ${isCard ? `
+          <label class="full">Title<input name="title" required value="${esc(it.title)}" placeholder="${isCard ? "Charizard ex" : k === "disc" ? "Twin Peaks: From Z to A" : "Pokemon Yellow"}"></label>
+          ${k === "disc" ? `
+            <label>Format<select name="platform">${opt(DISC_FORMATS, it.platform || "Blu-ray")}</select></label>
+            <label>Edition<input name="edition" value="${esc(it.edition)}" placeholder="Steelbook, Arrow, Criterion..."></label>
+            <label>Condition<select name="condition">${opt(CONDITIONS.disc, it.condition)}</select></label>
+            <label>Barcode<input name="barcode" inputmode="numeric" value="${esc(it.barcode)}"></label>`
+          : isCard ? `
             <label>Set<input name="set" value="${esc(it.set)}"></label>
             <label>Number<input name="number" value="${esc(it.number)}" placeholder="125/165"></label>
             <label>Variant<select name="variant">${opt([["normal", "Normal"], ["holo", "Holo"], ["reverse", "Reverse holo"], ["first", "1st Edition"], ["other", "Other"]], it.variant || "normal")}</select></label>
@@ -185,7 +192,7 @@ function read(f) {
     kind: v("kind"), status: v("status"), title: v("title"), qty: Math.max(1, parseInt(v("qty")) || 1),
     buyPrice: num(v("buyPrice")), buyCur: v("buyCur"), buyDate: v("buyDate"), buyFrom: v("buyFrom"), notes: v("notes"),
   };
-  for (const n of ["platform", "region", "condition", "barcode", "set", "number", "variant", "rarity", "grade", "sellDate", "sellTo", "sellCur"]) if (f[n]) out[n] = v(n);
+  for (const n of ["platform", "edition", "region", "condition", "barcode", "set", "number", "variant", "rarity", "grade", "sellDate", "sellTo", "sellCur"]) if (f[n]) out[n] = v(n);
   for (const n of ["sellPrice", "sellFees", "askPrice"]) if (f[n]) out[n] = num(v(n));
   return out;
 }

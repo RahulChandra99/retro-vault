@@ -56,7 +56,7 @@ export default function home(el) {
   // value by platform
   const byP = {};
   for (const i of all.filter((x) => x.status === "owned" || x.status === "for-sale")) {
-    const key = i.kind === "card" ? "Pokemon cards" : i.platform || "Other";
+    const key = i.kind === "card" ? "Pokemon cards" : i.kind === "disc" ? "Blu-ray / DVD" : i.platform || "Other";
     byP[key] = (byP[key] || 0) + (marketValue(i) ?? cost(i) ?? 0) * (i.qty || 1);
   }
   const plat = Object.entries(byP).sort((a, b) => b[1] - a[1]).slice(0, 8);

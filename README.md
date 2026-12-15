@@ -7,6 +7,7 @@ A collection tracker for retro games and Pokemon cards that runs on my iPhone an
 ## What it does
 
 - **Barcode scanner.** Uses the phone camera (ZXing) to read EAN/UPC codes, looks the title up, and opens CeX, PriceCharting and eBay sold listings for it. You type in the CeX sell, cash and voucher prices and it tells you whether CeX cash, CeX voucher or eBay (after fees and postage) puts the most in your pocket.
+- **Blu-ray and DVD flips.** Film barcodes are spotted as discs automatically (format from the title: Blu-ray, 4K UHD, 3D, DVD). Type the price on the charity shop sticker and it says whether the CeX voucher clears a simple rule of thumb: 4x the sticker under £1, 3x up to £10, 2.5x above that. Buying one adds it with the sticker price already filled in.
 - **Price history.** Every price you log is a dated snapshot, so each item gets its own chart over time.
 - **Ledger.** What you paid, where, when. Mark things for sale or sold with fees, and the Home screen shows realised profit, paper gain and money in and out per month.
 - **Console ladder.** 31 retro consoles with what to check before buying each one, a rough price tier, and your own logged prices ranking them high to low.
