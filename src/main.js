@@ -1,5 +1,5 @@
 import "./style.css";
-import { $, $$ } from "./util.js";
+import { $, $$, toast } from "./util.js";
 import { onChange, onSync, syncNow, syncState, syncCode, loadFx } from "./store.js";
 import home from "./views/home.js";
 import collection from "./views/collection.js";
@@ -42,7 +42,7 @@ onChange(() => { if (!LIVE.has(current?.name)) render(); });
 function paintSync() {
   const pill = $("#sync-pill");
   if (!syncCode()) { pill.innerHTML = `<a href="#/settings">Sync off</a>`; pill.className = "sync-pill off"; return; }
-  const label = { syncing: "Syncing…", idle: "Synced", error: "Sync failed", off: "Sync off" }[syncState.status];
+  const label = { syncing: "Syncing…", idle: "Synced", error: "Sync failed", off: "Sync off", offline: "Offline, will sync later" }[syncState.status];
   pill.textContent = label;
   pill.title = syncState.error || (syncState.at ? `Last sync ${syncState.at.toLocaleTimeString()}` : "");
   pill.className = `sync-pill ${syncState.status}`;
@@ -50,6 +50,11 @@ function paintSync() {
 onSync(paintSync);
 
 window.addEventListener("hashchange", render);
+window.addEventListener("online", () => syncNow());
+window.addEventListener("offline", () => {
+  toast("You're offline. Everything still saves on this device.");
+  if (syncCode()) { syncState.status = "offline"; paintSync(); }
+});
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
 
 render();
@@ -58,5 +63,9 @@ loadFx();
 syncNow();
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  navigator.serviceWorker.register("/sw.js").then(() => {
+    // Load the barcode scanner code once while online so the service worker
+    // caches it. Otherwise the first scan at a car boot with no signal fails.
+    if (navigator.onLine) setTimeout(() => { import("@zxing/browser"); import("@zxing/library"); }, 4000);
+  }).catch(() => {});
 }

@@ -13,6 +13,7 @@ A collection tracker for retro games and Pokemon cards that runs on my iPhone an
 - **Console ladder.** 31 retro consoles with what to check before buying each one, a rough price tier, and your own logged prices ranking them high to low.
 - **Pokemon cards.** Search or browse every set via TCGdex, with live Cardmarket and TCGplayer prices converted to your currency. Add cards by variant, condition and grade, and refresh prices in one tap.
 - **Guides.** A beginner guide to retro collecting and one to Pokemon cards, built into the app.
+- **Works offline.** After one visit with signal, the app, the guides and the scanner all work with none. Anything you add saves on the phone and syncs when you're back online. Barcode title lookup and card prices need a connection.
 - **Sync.** No account. Create a private sync code on one device, type it on the other.
 
 ## Why CeX prices are typed in, not fetched

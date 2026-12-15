@@ -119,7 +119,7 @@ export default function scan(el) {
         }
         else info.lookup = j.error || "Not in the barcode database. Type the title in.";
       } catch {
-        info.lookup = "Barcode lookup isn't available right now. Type the title in.";
+        info.lookup = navigator.onLine ? "Barcode lookup isn't available right now. Type the title in." : "You're offline, so no title lookup. Type it in, it'll save and sync later.";
       }
       remember({ code, title: info.title, at: Date.now() });
       draw();

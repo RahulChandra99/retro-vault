@@ -25,5 +25,13 @@ Each re-render called the view function again on the same element, so click hand
 - Long titles in the two-column panels pushed the grid wider than the screen. CSS grid children default to `min-width: auto`, so they needed `min-width: 0`.
 Both were spotted in screenshots, not in code review.
 
+## Offline mode was broken twice over
+The first service worker looked fine in code review. Tested properly (headless Chrome, load once, cut the network, reload) the app came up blank. Two separate bugs:
+- The worker only takes control after the first page load, so the main script and stylesheet were never cached. Only files fetched later, like the barcode scanner, were. Fixed by reading `index.html` at install time and caching every `/assets/` file it references.
+- Even then, cached files didn't match. The server sends `Vary: Origin`, module scripts are requested with an `Origin` header, and the precached copies were stored without one. Fixed with `ignoreVary: true` on cache lookups.
+It also used to cache whatever came back, which would have saved Netlify's login page as the app. Now only real 200 responses are kept.
+
+The in-app browser used for the other tests doesn't support service workers at all, so none of this showed up there. Lesson: test offline in a real browser with the network actually off.
+
 ## Still untested
-The camera scanner itself. The browser used for testing has no camera, so ZXing decoding has only been exercised through the manual barcode box. First real test is on the iPhone.
+The camera scanner itself, and offline mode on iOS Safari (tested offline in desktop Chrome only). The browser used for testing has no camera, so ZXing decoding has only been exercised through the manual barcode box. First real test is on the iPhone.

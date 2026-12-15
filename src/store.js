@@ -144,6 +144,7 @@ export async function syncNow() {
   const code = syncCode();
   if (!code) return;
   if (syncing) return syncing;
+  if (!navigator.onLine) { setSync({ status: "offline" }); return; }
   syncing = (async () => {
     setSync({ status: "syncing", error: null });
     try {
