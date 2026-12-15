@@ -42,12 +42,21 @@ onChange(() => { if (!LIVE.has(current?.name)) render(); });
 function paintSync() {
   const pill = $("#sync-pill");
   if (!syncCode()) { pill.innerHTML = `<a href="#/settings">Sync off</a>`; pill.className = "sync-pill off"; return; }
-  const label = { syncing: "Syncing…", idle: "Synced", error: "Sync failed", off: "Sync off", offline: "Offline, will sync later" }[syncState.status];
+  const label = { syncing: "Syncing…", idle: "Synced", error: "Sync failed", off: "Sync off", offline: "Offline, will sync later", auth: "Sign in to sync" }[syncState.status];
   pill.textContent = label;
   pill.title = syncState.error || (syncState.at ? `Last sync ${syncState.at.toLocaleTimeString()}` : "");
   pill.className = `sync-pill ${syncState.status}`;
 }
 onSync(paintSync);
+// The status pill is hidden on phones, so a lapsed login needs a toast.
+let warnedAuth = false;
+onSync(() => {
+  if (syncState.status === "auth" && !warnedAuth) {
+    warnedAuth = true;
+    toast("Saved on this phone. Reload the app and sign in to Netlify to sync.");
+  }
+  if (syncState.status === "idle") warnedAuth = false;
+});
 
 window.addEventListener("hashchange", render);
 window.addEventListener("online", () => syncNow());

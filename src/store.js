@@ -151,6 +151,12 @@ export async function syncNow() {
       const key = await sha256Hex(code);
       const headers = { "x-sync-key": key, "content-type": "application/json" };
       const r = await fetch("/api/sync", { headers });
+      // The site sits behind Netlify's login. When that session lapses the API
+      // answers 401 (or a login page), so say so instead of a vague failure.
+      if (r.status === 401 || !(r.headers.get("content-type") || "").includes("json")) {
+        setSync({ status: "auth", error: "Netlify login expired" });
+        return;
+      }
       if (!r.ok) throw new Error(`fetch ${r.status}`);
       const remote = await r.json();
       const merged = mergeDocs(data, remote);

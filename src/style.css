@@ -69,6 +69,7 @@ main { padding: 18px 16px calc(var(--nav-h) + 40px + env(safe-area-inset-bottom)
 .sync-pill.error { color: var(--bad); }
 .sync-pill.syncing { color: var(--accent); }
 .sync-pill.offline { color: var(--accent-2); }
+.sync-pill.auth { color: var(--accent); }
 
 /* pieces */
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
